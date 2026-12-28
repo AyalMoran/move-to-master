@@ -1,6 +1,6 @@
-# Move to Master 0.4.0
+# Move to Master 0.5.0
 
-An independent Codex marketplace containing one plugin. Assess, forward-port and verify a client hotfix on diverged master. The coordinator keeps the original 0.3.0 ledger CLI and existing checkpoint format. The four abbreviated companions from 0.3.0 have been removed.
+An independent Codex marketplace for assessing, porting and verifying hotfixes across branches. Version 0.5 extends the existing CLI and retains the checkpoint format.
 
 ## Install
 
@@ -30,3 +30,25 @@ The upstream Claude commands, agents and JavaScript workflows ship as source. Co
 ## Provenance
 
 Original directories from [Trail of Bits skills](https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins) are under plugins/move-to-master/upstream/plugins. They include differential-review, variant-analysis, post-patch-validation, regression-hunt (including six supporting skills), and audit-context-building. They retain their original files and modes. See [upstream license](plugins/move-to-master/upstream/LICENSE) (CC BY-SA 4.0), individual author credits and [file hashes](plugins/move-to-master/upstream.lock.json). No upstream edits. Separate byte-identical discovery copies expose skills to Codex and preserve the regression helpers' relative paths. Only the independent coordinator instructions changed. No endorsement by Trail of Bits is implied.
+
+## Git evidence and adaptive reviews
+
+From this marketplace checkout, try a local demonstration in a disposable clone.
+
+```sh
+mtm="$PWD/plugins/move-to-master/skills/move-to-master/scripts/move_to_master.py"
+demo=$(mktemp -d)
+git clone --quiet --no-hardlinks . "$demo/repo"
+cd "$demo/repo" || exit 1
+python3 "$mtm" init example
+python3 "$mtm" collect example --before HEAD^ --after HEAD --target HEAD^
+python3 "$mtm" collect example --before HEAD^ --after HEAD --target HEAD^ --phase verify --candidate HEAD --regression
+```
+
+Use one contiguous before/after pair per item. Refs resolve locally on each call. Supply the correct parent for merges. Collection requires connected history, uses committed trees only and never fetches explicitly. It records full pins, all source/target merge bases, changed paths, file modes, Git object IDs and exact path overlap. Renames count as deletion and addition. The first 30 paths per summary are shown. Use the returned local artifact paths for full details.
+
+Each run shares checksummed comparisons under its git-evidence-v1 directory. Moving the target invalidates only comparisons involving that pin. Use --refresh to force recalculation. Treat the local cache as trusted private metadata. Checksums detect accidental corruption. Cache hits never approve ledger steps.
+
+Codex reads the skills array and invokes the corresponding bundled instructions. Python never launches agents or executes recipes. Assessment and port start with differential review. Multiple changed paths, configuration extensions, overlap, empty deltas or --high-risk add variant analysis. Verification requires a committed candidate descended from the target and adds post-patch validation. Escalation or --regression adds independent regression review in verification. These are review heuristics. Path overlap alone cannot prove a conflict or behavioral equivalence.
+
+Run python3 -m unittest test_collect and python3 verify.py from the marketplace root.

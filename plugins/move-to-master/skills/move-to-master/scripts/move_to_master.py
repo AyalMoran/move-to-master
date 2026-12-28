@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Move to Master v0.3. Local evidence ledger. Never executes plan commands."""
+"""Move to Master v0.5. Local Git evidence collector and ledger. Never executes plan commands."""
 import argparse, datetime, fcntl, hashlib, json, os, re, subprocess, tempfile, uuid
 from pathlib import Path
 
@@ -123,6 +123,95 @@ def report(run,plan,rows):
     return dict(run=run,context=plan.get('context',{}),verified=done,total=len(rows),
                 ready=ready,attention=hold,next=action,steps=clean)
 
+def git_bytes(*args):
+    return subprocess.check_output(
+        ['git', '--no-replace-objects', *args],
+        env=dict(os.environ, LC_ALL='C', GIT_NO_LAZY_FETCH='1', GIT_NO_REPLACE_OBJECTS='1'))
+
+
+def comparison(cache, left, right, refresh):
+    """Cache raw tree differences independently of policy and worktree state."""
+    key = dict(schema=1, left=left, right=right)
+    path = cache / (digest(key) + '.json')
+    if not refresh and path.is_file() and not path.is_symlink():
+        try:
+            obj = json.loads(path.read_bytes())
+            if (obj['key'] == key and isinstance(obj['changes'], list)
+                    and obj['checksum'] == digest([key, obj['changes']])):
+                return obj['changes'], True, path
+        except (ValueError, TypeError, KeyError):
+            pass
+
+    raw = git_bytes('diff-tree', '--no-commit-id', '-r', '--raw', '-z',
+                    '--no-abbrev', '--no-renames', '--no-ext-diff', '--no-textconv',
+                    '--ignore-submodules=none', left, right, '--')
+    fields = raw.split(b'\0')
+    if fields.pop() or len(fields) % 2:
+        raise ValueError('incomplete Git diff')
+    changes = []
+    for header, name in zip(fields[::2], fields[1::2]):
+        old, new, before, after, status = header[1:].decode('ascii').split()
+        changes.append(dict(path=name.decode('utf8', 'surrogateescape'), status=status,
+                            modes=[old, new], objects=[before, after]))
+    changes.sort(key=lambda row: row['path'])
+    save(path, dict(key=key, changes=changes, checksum=digest([key, changes])))
+    return changes, False, path
+
+
+def route(phase, reasons, regression):
+    skills = ['differential-review']
+    if reasons:
+        skills.append('variant-analysis')
+    if phase == 'verify':
+        skills.append('post-patch-validation')
+        if reasons or regression:
+            skills.append('regression-hunt')
+    return skills
+
+
+def collect(args, directory):
+    refs = dict(A=args.target, B=args.before, C=args.after)
+    if args.candidate:
+        refs['D'] = args.candidate
+    pins = {k: git_bytes('rev-parse', '--verify', '--end-of-options',
+                         ref + '^{commit}').decode().strip() for k, ref in refs.items()}
+    if pins['B'] == pins['C']:
+        raise ValueError('empty source range')
+    for left, right in [('B', 'C')] + ([('A', 'D')] if 'D' in pins else []):
+        git_bytes('merge-base', '--is-ancestor', pins[left], pins[right])
+    bases = sorted(git_bytes('merge-base', '--all', pins['A'], pins['C']).decode().split())
+    cache = directory / 'git-evidence-v1'
+    if cache.is_symlink():
+        raise ValueError('unexpected symlink in cache')
+    cache.mkdir(exist_ok=True)
+    pairs = ['BC', 'BA'] + (['AD'] if 'D' in pins else [])
+    files, comparisons = {}, {}
+    for pair in pairs:
+        rows, hit, path = comparison(cache, pins[pair[0]], pins[pair[1]], args.refresh)
+        files[pair] = {row['path'] for row in rows}
+        comparisons[pair] = dict(cache_hit=hit, count=len(rows), artifact=str(path))
+    overlap = sorted(files['BC'] & files['BA'])
+    changed = files['BC'] | files.get('AD', set())
+    reasons = []
+    if args.high_risk:
+        reasons.append('explicit escalation')
+    if overlap:
+        reasons.append('target also differs on source paths')
+    if len(changed) > 1:
+        reasons.append('multiple paths')
+    if not files['BC'] or ('AD' in files and not files['AD']):
+        reasons.append('empty tree delta')
+    if any(Path(name).suffix.lower() in {'.json', '.yaml', '.yml', '.toml', '.ini', '.xml'}
+           for name in changed):
+        reasons.append('configuration path')
+    print(json.dumps(dict(pins=pins, merge_bases=bases, comparisons=comparisons,
+                          changed_count=len(changed), paths=sorted(changed)[:30],
+                          overlap_count=len(overlap), overlap=overlap[:30],
+                          phase=args.phase, escalation=reasons,
+                          skills=route(args.phase, reasons, args.regression)),
+                     sort_keys=True, indent=2))
+
+
 def main():
     os.umask(0o077)
     ap=argparse.ArgumentParser(prog='move-to-master',description=__doc__,
@@ -155,7 +244,7 @@ inside inputs. Status hashes declared paths. Resume only plans, never executes.
 Runs live under the Git common directory in move-to-master-v2 for compatibility.
 The first write upgrades v2 state and saves state.v2.json. Do not mix writers.
 Keep state private. Ledger records attempts, not command transcripts.""")
-    ap.add_argument('--version',action='version',version='%(prog)s 0.3.0')
+    ap.add_argument('--version',action='version',version='%(prog)s 0.5.0')
     sub=ap.add_subparsers(dest='cmd',required=True)
     for cmd in ('list','init','status','resume','ledger','begin','finish'):
         p=sub.add_parser(cmd)
@@ -169,7 +258,21 @@ Keep state private. Ledger records attempts, not command transcripts.""")
         if cmd=='finish':
             p.add_argument('--result',required=True,choices=['pass','fail','blocked'])
             p.add_argument('--note',default='')
-    a=ap.parse_args()
+    p = sub.add_parser("collect", help="Compare pinned Git trees and select Codex skills (JSON)")
+    p.add_argument("run")
+    for ref in ("before", "after", "target"):
+        p.add_argument("--" + ref, required=True)
+    p.add_argument("--candidate", help="Committed candidate based on target")
+    p.add_argument("--phase", choices=("assess", "port", "verify"), default="assess")
+    p.add_argument("--high-risk", action="store_true", help="Escalate for semantic risk")
+    p.add_argument("--regression", action="store_true", help="Request independent verification replay")
+    p.add_argument("--refresh", action="store_true", help="Recompute cached comparisons")
+    a = ap.parse_args()
+    if a.cmd == "collect":
+        if a.phase == "verify" and not a.candidate:
+            ap.error("verification requires --candidate")
+        if a.regression and a.phase != "verify":
+            ap.error("--regression requires --phase verify")
     root=Path(subprocess.check_output(['git','rev-parse','--git-common-dir'],text=True).strip()).resolve()/'move-to-master-v2'
     if a.cmd=='list':
         paths=[str(x) for x in sorted(root.glob('*/plan.json'))]
@@ -187,6 +290,8 @@ Keep state private. Ledger records attempts, not command transcripts.""")
         return
     with (d/'lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
+        if a.cmd == "collect":
+            return collect(a, d)
         data=json.loads(state.read_text())
         records=data['steps']
         legacy=data['version']==2
