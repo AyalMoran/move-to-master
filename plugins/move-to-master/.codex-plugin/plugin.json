@@ -1,6 +1,6 @@
 {
   "name": "move-to-master",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Coordinate hotfix forward-ports with pinned Trail of Bits skills and a persistent local ledger.",
   "skills": "./skills/"
 }
