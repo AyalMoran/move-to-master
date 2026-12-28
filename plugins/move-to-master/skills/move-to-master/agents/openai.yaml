@@ -1,0 +1,14 @@
+interface:
+  display_name: Move to Master
+  short_description: Plan, resume and verify a hotfix forward-port
+  default_prompt: Use $move-to-master to assess whether a client hotfix belongs on
+    master and plan verification.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

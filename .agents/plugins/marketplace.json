@@ -1,0 +1,20 @@
+{
+  "name": "mtm-community",
+  "interface": {
+    "displayName": "Move to Master"
+  },
+  "plugins": [
+    {
+      "name": "move-to-master",
+      "source": {
+        "source": "local",
+        "path": "./plugins/move-to-master"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

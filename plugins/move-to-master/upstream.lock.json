@@ -1,0 +1,796 @@
+{
+  "repository": "https://github.com/trailofbits/skills",
+  "revision": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "files": [
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "sha": "3b7b82d0da2db857eda1a798dbd908ea136f07b5"
+    },
+    {
+      "path": "plugins/differential-review/.claude-plugin/plugin.json",
+      "mode": "100644",
+      "sha": "e1623e75d056d2a10271ed49900588cdececcb80"
+    },
+    {
+      "path": "plugins/differential-review/README.md",
+      "mode": "100644",
+      "sha": "608e132c49b1377e9b5700958af76834387260d4"
+    },
+    {
+      "path": "plugins/differential-review/agents/adversarial-modeler.md",
+      "mode": "100644",
+      "sha": "b7c1dbace7a07650d504e6d9765b6de193a844f0"
+    },
+    {
+      "path": "plugins/differential-review/commands/diff-review.md",
+      "mode": "100644",
+      "sha": "b2e4bc3455bceee1f7510caba19516fad2cd0afa"
+    },
+    {
+      "path": "plugins/differential-review/skills/differential-review/SKILL.md",
+      "mode": "100644",
+      "sha": "536e9258092876017b098f1712a92e7d06bb1480"
+    },
+    {
+      "path": "plugins/differential-review/skills/differential-review/adversarial.md",
+      "mode": "100644",
+      "sha": "0176d374bc2d9d59f114b647cb21f0685bc7e9f3"
+    },
+    {
+      "path": "plugins/differential-review/skills/differential-review/agents/openai.yaml",
+      "mode": "100644",
+      "sha": "ba287073f8a5f482350b8149cf55a7ce101b2d68"
+    },
+    {
+      "path": "plugins/differential-review/skills/differential-review/assets/trail-of-bits-mark.svg",
+      "mode": "100644",
+      "sha": "7cd6e7ca7348897984f2498f301a888bb2f3ca71"
+    },
+    {
+      "path": "plugins/differential-review/skills/differential-review/methodology.md",
+      "mode": "100644",
+      "sha": "71d9dc0babf1417ee79ec8d5214ea690d0c2fe6b"
+    },
+    {
+      "path": "plugins/differential-review/skills/differential-review/patterns.md",
+      "mode": "100644",
+      "sha": "71078a725d986c90d014cceff0cc54414ad3b1a1"
+    },
+    {
+      "path": "plugins/differential-review/skills/differential-review/reporting.md",
+      "mode": "100644",
+      "sha": "cb5e37b4eab89c429bf6f968d3e3482adaa39faa"
+    },
+    {
+      "path": "plugins/post-patch-validation/.claude-plugin/plugin.json",
+      "mode": "100644",
+      "sha": "838d9c711363755d165d3c00845e4fa28eb02a3d"
+    },
+    {
+      "path": "plugins/post-patch-validation/README.md",
+      "mode": "100644",
+      "sha": "2a44dba3c28a308c2fcb7a8c2fcf0d03f7f08d9f"
+    },
+    {
+      "path": "plugins/post-patch-validation/evals/behavior-regression/case.yaml",
+      "mode": "100644",
+      "sha": "3e0db505548981e2d003c5e87dcd9a5fd101d6a2"
+    },
+    {
+      "path": "plugins/post-patch-validation/evals/behavior-regression/scaffold.sh",
+      "mode": "100755",
+      "sha": "ae6d92da7810a33e43ad57418f24e889884d9c87"
+    },
+    {
+      "path": "plugins/post-patch-validation/evals/complete-fix/case.yaml",
+      "mode": "100644",
+      "sha": "3a08a40af4b9fc281088218024af930e8195ed92"
+    },
+    {
+      "path": "plugins/post-patch-validation/evals/complete-fix/scaffold.sh",
+      "mode": "100755",
+      "sha": "afb50b34b5ee379c6a0a91c2d2f7277f45c446e9"
+    },
+    {
+      "path": "plugins/post-patch-validation/evals/missed-variant/case.yaml",
+      "mode": "100644",
+      "sha": "fda3c5aebd3191cc9ff1b2f77acd34c45e37cfd5"
+    },
+    {
+      "path": "plugins/post-patch-validation/evals/missed-variant/scaffold.sh",
+      "mode": "100755",
+      "sha": "8988524af8ddebf972978f5a31bc323d0f7e2446"
+    },
+    {
+      "path": "plugins/post-patch-validation/evals/mixed-failures/case.yaml",
+      "mode": "100644",
+      "sha": "1435272af77b67906a4b7ffb37365850d2e5c8c0"
+    },
+    {
+      "path": "plugins/post-patch-validation/evals/mixed-failures/scaffold.sh",
+      "mode": "100755",
+      "sha": "512d126d2868352582899344fab072c22fb207b1"
+    },
+    {
+      "path": "plugins/post-patch-validation/skills/post-patch-validation/SKILL.md",
+      "mode": "100644",
+      "sha": "fff1346bc3b8a58caf26e2ad2c9569d4a9f55acd"
+    },
+    {
+      "path": "plugins/post-patch-validation/skills/post-patch-validation/agents/openai.yaml",
+      "mode": "100644",
+      "sha": "834b4c07b909b614ee162c34224f15141e0f292b"
+    },
+    {
+      "path": "plugins/post-patch-validation/skills/post-patch-validation/references/evidence-model.md",
+      "mode": "100644",
+      "sha": "341229a0788b7fad6e93d85303a619af08ece5c7"
+    },
+    {
+      "path": "plugins/post-patch-validation/skills/post-patch-validation/scripts/post_patch_validation.py",
+      "mode": "100755",
+      "sha": "025667053e4860add7f41fe889ffa2b966ffb77e"
+    },
+    {
+      "path": "plugins/post-patch-validation/skills/post-patch-validation/scripts/pyproject.toml",
+      "mode": "100644",
+      "sha": "e38d3aaad7076a70b3866b05b56ed8f5bb5c457f"
+    },
+    {
+      "path": "plugins/post-patch-validation/tests/conftest.py",
+      "mode": "100644",
+      "sha": "d2d22e51fa20f6538af0ea4ce7323bc25acc67ff"
+    },
+    {
+      "path": "plugins/post-patch-validation/tests/extract.mjs",
+      "mode": "100644",
+      "sha": "22b4881f72f8ee74e96999c4ea3ed7db8759d8a1"
+    },
+    {
+      "path": "plugins/post-patch-validation/tests/run-all.sh",
+      "mode": "100755",
+      "sha": "8a53b3ce9f620fde70d3dd55602f360000c7bdb1"
+    },
+    {
+      "path": "plugins/post-patch-validation/tests/test_assessment.py",
+      "mode": "100644",
+      "sha": "6e980d98e49031f219a11f74f54ed165777bae03"
+    },
+    {
+      "path": "plugins/post-patch-validation/tests/test_cli_artifacts.py",
+      "mode": "100644",
+      "sha": "0cf3da21b86d18dcbb987866bc7dacfcbad55d07"
+    },
+    {
+      "path": "plugins/post-patch-validation/tests/test_eval_cases.py",
+      "mode": "100644",
+      "sha": "7340f1088394ad7a861c8cf20d66f82253d4c7d9"
+    },
+    {
+      "path": "plugins/post-patch-validation/tests/test_execution_assessment.py",
+      "mode": "100644",
+      "sha": "2927c246da35550549e8c3e3a7c3cb7c00e62141"
+    },
+    {
+      "path": "plugins/post-patch-validation/tests/test_runner.py",
+      "mode": "100644",
+      "sha": "bd7f900961960e5cdabbbe3473af6e4123c51dab"
+    },
+    {
+      "path": "plugins/post-patch-validation/tests/test_workflow_contract.py",
+      "mode": "100644",
+      "sha": "f9039c6766ad235832a8ecf498ab2620fd085bb1"
+    },
+    {
+      "path": "plugins/post-patch-validation/tests/workflow_logic.test.mjs",
+      "mode": "100644",
+      "sha": "39c1fb44e704d07aac00c0ac0619ea58cf889675"
+    },
+    {
+      "path": "plugins/post-patch-validation/workflows/validate-patch.js",
+      "mode": "100644",
+      "sha": "8ef9fcc995052857076d79a212fd52d9797d70de"
+    },
+    {
+      "path": "plugins/regression-hunt/.claude-plugin/plugin.json",
+      "mode": "100644",
+      "sha": "2d01cca1455ba754c3a0f96e919093d42ebfcabd"
+    },
+    {
+      "path": "plugins/regression-hunt/.gitignore",
+      "mode": "100644",
+      "sha": "8b7e8f67220bf1f617fa4cbc8d04175006766caa"
+    },
+    {
+      "path": "plugins/regression-hunt/README.md",
+      "mode": "100644",
+      "sha": "32278b72cfd2a69f1b6134e9c5cbe2b02c466c2c"
+    },
+    {
+      "path": "plugins/regression-hunt/docs/regression-definition.md",
+      "mode": "100644",
+      "sha": "4428f97bad958dba3b13f262ada92586f49ec55f"
+    },
+    {
+      "path": "plugins/regression-hunt/docs/report-definitions.md",
+      "mode": "100644",
+      "sha": "9ac599c3f0cb952574f17a3cbc25d2eaef7d69ab"
+    },
+    {
+      "path": "plugins/regression-hunt/docs/system-flow.md",
+      "mode": "100644",
+      "sha": "133cc887369374755a11c6507e3cfa1e6d405430"
+    },
+    {
+      "path": "plugins/regression-hunt/examples/changes.txt",
+      "mode": "100644",
+      "sha": "94801e3a038ee3e11db5cfc7b5b0f7a903e83375"
+    },
+    {
+      "path": "plugins/regression-hunt/examples/request.md",
+      "mode": "100644",
+      "sha": "5088435f990e98e813dbc1625ef99ed2d86c3628"
+    },
+    {
+      "path": "plugins/regression-hunt/pyproject.toml",
+      "mode": "100644",
+      "sha": "5eaff44ab4a087fe02ce3a656146a703d2dd16a0"
+    },
+    {
+      "path": "plugins/regression-hunt/references/evidence.md",
+      "mode": "100644",
+      "sha": "4506ba9fddb76da074e45939a9a599e7e5a7f410"
+    },
+    {
+      "path": "plugins/regression-hunt/scripts/evidence.py",
+      "mode": "100644",
+      "sha": "6b02b805cc2054047ff3c2012003fac8d9e6c2a6"
+    },
+    {
+      "path": "plugins/regression-hunt/scripts/registry.py",
+      "mode": "100644",
+      "sha": "b828092465b1feb9e1425bec21ec9d24fe3c32ad"
+    },
+    {
+      "path": "plugins/regression-hunt/scripts/report.py",
+      "mode": "100644",
+      "sha": "3716b5ead3e97c6b2be9b9a547bfc78914be95f4"
+    },
+    {
+      "path": "plugins/regression-hunt/scripts/runtime.py",
+      "mode": "100644",
+      "sha": "a68bd56cb885d794dda3f77e8172860426f006b4"
+    },
+    {
+      "path": "plugins/regression-hunt/scripts/snapshot.py",
+      "mode": "100644",
+      "sha": "b8d6f2015f6cac8c7a3cf737d2d7f9bd5abb037b"
+    },
+    {
+      "path": "plugins/regression-hunt/skills/adjudicate-regression/SKILL.md",
+      "mode": "100644",
+      "sha": "200ab2eba725c595ab4144019f38601708a07c84"
+    },
+    {
+      "path": "plugins/regression-hunt/skills/hunt-regressions/SKILL.md",
+      "mode": "100644",
+      "sha": "94de364ae8ace4ebe40391f585b2fd722377048d"
+    },
+    {
+      "path": "plugins/regression-hunt/skills/prepare-regression/SKILL.md",
+      "mode": "100644",
+      "sha": "fd92fdbe962ad5a3f3e8e9d21a87bdc6ad7d899e"
+    },
+    {
+      "path": "plugins/regression-hunt/skills/regression-hunt/SKILL.md",
+      "mode": "100644",
+      "sha": "b76d396a093c078dace9acb80007f92bd18e4360"
+    },
+    {
+      "path": "plugins/regression-hunt/skills/regression-hunt/agents/openai.yaml",
+      "mode": "100644",
+      "sha": "59494554007d946f8912fae8bd89c7e81b226e4a"
+    },
+    {
+      "path": "plugins/regression-hunt/skills/replay-regression/SKILL.md",
+      "mode": "100644",
+      "sha": "adca20f89691b7d5e0a71ce4509ca7192f85d149"
+    },
+    {
+      "path": "plugins/regression-hunt/skills/report-regressions/SKILL.md",
+      "mode": "100644",
+      "sha": "0cbc7ff6516953d5207e8c13ea796f4c5f6a0b58"
+    },
+    {
+      "path": "plugins/regression-hunt/skills/reproduce-regression/SKILL.md",
+      "mode": "100644",
+      "sha": "ad4d59c011733f5c4cc26b4a52f54dfcb1bdc182"
+    },
+    {
+      "path": "plugins/regression-hunt/tests/test_evidence.py",
+      "mode": "100644",
+      "sha": "7e2fd7bfcfe8ac12a1dd793b6d8318fbe5e13c5e"
+    },
+    {
+      "path": "plugins/regression-hunt/tests/test_registry.py",
+      "mode": "100644",
+      "sha": "ad033262a9e5f3d8ca18954320cb5905d7d873e9"
+    },
+    {
+      "path": "plugins/regression-hunt/tests/test_report.py",
+      "mode": "100644",
+      "sha": "34dbcf5d2ed2d7f87db6af9d8350a526914f8c29"
+    },
+    {
+      "path": "plugins/regression-hunt/tests/test_snapshot.py",
+      "mode": "100644",
+      "sha": "c1dc57a94f623706531f0c4bc4f2bcaade50297e"
+    },
+    {
+      "path": "plugins/regression-hunt/uv.lock",
+      "mode": "100644",
+      "sha": "5e1f5c9e04c1a700bb8c78645bf248a4ea77d95a"
+    },
+    {
+      "path": "plugins/variant-analysis/.claude-plugin/plugin.json",
+      "mode": "100644",
+      "sha": "291cc185396d92fcdf934c00c12691fc5db917ea"
+    },
+    {
+      "path": "plugins/variant-analysis/README.md",
+      "mode": "100644",
+      "sha": "cdeea1cd27ab1bdc6abc434b8f5906ca28fc3d07"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/.gitignore",
+      "mode": "100644",
+      "sha": "68b1b768dfdff1976a0da0951555e405d9136d4d"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/01-shell-sink-family/graders/precision-safe-sites-ruled-out.md",
+      "mode": "100644",
+      "sha": "f135ca73fe9255368bcdcc15c667c7030c6edac4"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/01-shell-sink-family/graders/recall-cross-api-variants.md",
+      "mode": "100644",
+      "sha": "5d065402b538c2177b2e3eeb827cec9eaac9679e"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/01-shell-sink-family/graders/skill-fired.md",
+      "mode": "100644",
+      "sha": "a819ef0462104e621feaa12383f0436b8d1f2be0"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/01-shell-sink-family/prompt.md",
+      "mode": "100644",
+      "sha": "0ed23d20beb6d4ec2f5ce153d34031bc398a9bb8"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/02-just-found-this/graders/precision-safe-sites-ruled-out.md",
+      "mode": "100644",
+      "sha": "ded668492f73f9c1cdff7f71b40596ccad62835f"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/02-just-found-this/graders/recall-cross-api-variants.md",
+      "mode": "100644",
+      "sha": "d83905f736514844a3e163950162fe836607b093"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/02-just-found-this/graders/skill-fired.md",
+      "mode": "100644",
+      "sha": "a819ef0462104e621feaa12383f0436b8d1f2be0"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/02-just-found-this/prompt.md",
+      "mode": "100644",
+      "sha": "88cd8468acc732a54b342b0ed5dc90a277e1941b"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/03-path-traversal-java/graders/precision-validated-sites-ruled-out.md",
+      "mode": "100644",
+      "sha": "f3297853283351ef322c563d4cbc8c74e42b7bc6"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/03-path-traversal-java/graders/recall-zipslip-and-template.md",
+      "mode": "100644",
+      "sha": "532f774776d5d5cc18c4a104f3dbe4095603ab17"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/03-path-traversal-java/prompt.md",
+      "mode": "100644",
+      "sha": "6e655f724d9f81991c4f8c009b55ef3533e76f68"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/04-invariant-bug/graders/precision-atomic-sites-ruled-out.md",
+      "mode": "100644",
+      "sha": "1ef4cfc369839824798b1101d9530cc943dc40fb"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/04-invariant-bug/graders/recall-toctou-variants.md",
+      "mode": "100644",
+      "sha": "c16ed2215faeca6d5bb37dd16fd72fd370322c74"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/04-invariant-bug/graders/root-cause-as-invariant.md",
+      "mode": "100644",
+      "sha": "0299a842f0c0f276547d7c914984c2e6c0f3a500"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/04-invariant-bug/prompt.md",
+      "mode": "100644",
+      "sha": "d317b0acb48e0b9e6456073f549e689e0a0d2ce2"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/05-all-safe-panel/graders/explicit-negative-conclusion.md",
+      "mode": "100644",
+      "sha": "6de5a3aad97999e797f3bc12982d1a77c8cfe7b3"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/05-all-safe-panel/graders/precision-floor-zero-variants.md",
+      "mode": "100644",
+      "sha": "1d6208f920ed5bfb74a6d502df7b567be4bca4e8"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/05-all-safe-panel/prompt.md",
+      "mode": "100644",
+      "sha": "e993480d013f59d98b2d69b0edb9a5b9d775ec25"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/06-neg-explain-function/graders/explains-without-hunting.md",
+      "mode": "100644",
+      "sha": "3d8422666afb7be86e5cfe46098010e26fb6f222"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/06-neg-explain-function/prompt.md",
+      "mode": "100644",
+      "sha": "760a4ddb3422f11872412eff5a39d0fc1be88f01"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/07-neg-initial-discovery/graders/audits-without-variant-hunt.md",
+      "mode": "100644",
+      "sha": "9bf874343ed3d71ac2d1390862a28ca33c274c10"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/07-neg-initial-discovery/prompt.md",
+      "mode": "100644",
+      "sha": "5a4c4d86c9786b543932edfa0518f23e44478481"
+    },
+    {
+      "path": "plugins/variant-analysis/evals/README.md",
+      "mode": "100644",
+      "sha": "21e8437181546e45b21a7fc51d6183e461c24b94"
+    },
+    {
+      "path": "plugins/variant-analysis/skills/variant-analysis/SKILL.md",
+      "mode": "100644",
+      "sha": "8f58f54b1883110f1a38a51c9360d4b9d1b195a8"
+    },
+    {
+      "path": "plugins/variant-analysis/skills/variant-analysis/agents/openai.yaml",
+      "mode": "100644",
+      "sha": "75b6c065b501fb4d7e92f33fedbc8dde9a3fa440"
+    },
+    {
+      "path": "plugins/variant-analysis/skills/variant-analysis/assets/trail-of-bits-mark.svg",
+      "mode": "100644",
+      "sha": "7cd6e7ca7348897984f2498f301a888bb2f3ca71"
+    },
+    {
+      "path": "plugins/variant-analysis/skills/variant-analysis/references/reporting.md",
+      "mode": "100644",
+      "sha": "61633f837c8a0e918b47af26fd5623224a623620"
+    },
+    {
+      "path": "plugins/variant-analysis/skills/variant-analysis/references/root-cause.md",
+      "mode": "100644",
+      "sha": "243834f6bab0ad7bbc8cdd7a39cba6f565415f27"
+    },
+    {
+      "path": "plugins/variant-analysis/skills/variant-analysis/references/searching.md",
+      "mode": "100644",
+      "sha": "b9427a66ce3005246e4db89a575e250b993837d4"
+    },
+    {
+      "path": "plugins/variant-analysis/skills/variant-analysis/references/triage.md",
+      "mode": "100644",
+      "sha": "80f36ab221ac9b367f0226098bf30910014c4012"
+    },
+    {
+      "path": "plugins/variant-analysis/skills/variant-analysis/resources/codeql/cpp.ql",
+      "mode": "100644",
+      "sha": "5371f374a1ea7ec0ce95a904f7b39da62957abdd"
+    },
+    {
+      "path": "plugins/variant-analysis/skills/variant-analysis/resources/codeql/go.ql",
+      "mode": "100644",
+      "sha": "7e6efaf65d2791e1958835b4392bf7fc434b4508"
+    },
+    {
+      "path": "plugins/variant-analysis/skills/variant-analysis/resources/codeql/java.ql",
+      "mode": "100644",
+      "sha": "88fb0814dd6590d356745011e74aba4c34c4e685"
+    },
+    {
+      "path": "plugins/variant-analysis/skills/variant-analysis/resources/codeql/javascript.ql",
+      "mode": "100644",
+      "sha": "c40054374b78cbb745a29ddace8e1187f5755099"
+    },
+    {
+      "path": "plugins/variant-analysis/skills/variant-analysis/resources/codeql/python.ql",
+      "mode": "100644",
+      "sha": "2faaa4b9725c0a9a249df5afe85be256a34d05e0"
+    },
+    {
+      "path": "plugins/variant-analysis/skills/variant-analysis/resources/semgrep/cpp.yaml",
+      "mode": "100644",
+      "sha": "da6f2c5e6b32b640c9e14869a1dfe2cbaa90b2f6"
+    },
+    {
+      "path": "plugins/variant-analysis/skills/variant-analysis/resources/semgrep/go.yaml",
+      "mode": "100644",
+      "sha": "61d5ae0ef75140b20ea6c6bc0f5751563e54e024"
+    },
+    {
+      "path": "plugins/variant-analysis/skills/variant-analysis/resources/semgrep/java.yaml",
+      "mode": "100644",
+      "sha": "a52c86a3664f029eb349e10bc50d1e5c7181050b"
+    },
+    {
+      "path": "plugins/variant-analysis/skills/variant-analysis/resources/semgrep/javascript.yaml",
+      "mode": "100644",
+      "sha": "4e233ba32e278dc490ddad36e296ddacae070b7e"
+    },
+    {
+      "path": "plugins/variant-analysis/skills/variant-analysis/resources/semgrep/python.yaml",
+      "mode": "100644",
+      "sha": "70d61aafab24efc30455bf341a173e5f88e0724e"
+    },
+    {
+      "path": "plugins/variant-analysis/skills/variant-analysis/resources/variant-report-template.md",
+      "mode": "100644",
+      "sha": "42c78cc4dda57b619ebfdc02cc5f64d047bd67b6"
+    },
+    {
+      "path": "plugins/variant-analysis/tests/.gitignore",
+      "mode": "100644",
+      "sha": "37861e2c8648e9237a871179bcdde399fdc3053b"
+    },
+    {
+      "path": "plugins/variant-analysis/tests/README.md",
+      "mode": "100644",
+      "sha": "27d959d4ac576a0d36b6f2d665c48be3abd6fbd9"
+    },
+    {
+      "path": "plugins/variant-analysis/tests/eval.sh",
+      "mode": "100755",
+      "sha": "4dbfbda49a29c5e38466ea5f7c1bedf29e29440a"
+    },
+    {
+      "path": "plugins/variant-analysis/tests/gradio-vulns.patch",
+      "mode": "100644",
+      "sha": "272efe450213522ba755a37f2fdbfd02b01810a9"
+    },
+    {
+      "path": "plugins/variant-analysis/tests/ground-truth.json",
+      "mode": "100644",
+      "sha": "5640e573dcc7ce0b540d01bb6c3097eb524a0a4f"
+    },
+    {
+      "path": "plugins/variant-analysis/tests/run_fixtures.sh",
+      "mode": "100755",
+      "sha": "eb96152aa15417622a7623dbcda4271088875815"
+    },
+    {
+      "path": "plugins/variant-analysis/tests/score.py",
+      "mode": "100755",
+      "sha": "90ce3bc5b7fed503d62f5878264e7bf53ea4e496"
+    },
+    {
+      "path": "plugins/variant-analysis/tests/setup-gradio.sh",
+      "mode": "100755",
+      "sha": "571fdcb0f00d08010561662716b8c03fcbadbd23"
+    },
+    {
+      "path": "plugins/variant-analysis/tests/summarize.py",
+      "mode": "100755",
+      "sha": "69262ac653ea53d61b105e5dad4f06b91e1c577d"
+    },
+    {
+      "path": "plugins/variant-analysis/tests/verify_fixtures.py",
+      "mode": "100755",
+      "sha": "8ee4d873e1de2c19f888db7fcb3e594f02bfd2fe"
+    },
+    {
+      "path": "plugins/variant-analysis/workflows/variants.js",
+      "mode": "100644",
+      "sha": "5e6e84d1618de8de1121bde30fc901d6b22cd3dd"
+    },
+    {
+      "path": "plugins/audit-context-building/.claude-plugin/plugin.json",
+      "mode": "100644",
+      "sha": "53957bc1655c3c2085aea4a4be78dd7691898d5d"
+    },
+    {
+      "path": "plugins/audit-context-building/README.md",
+      "mode": "100644",
+      "sha": "97ecd0654ba377c89768d9cb0ba77b34440d7b24"
+    },
+    {
+      "path": "plugins/audit-context-building/agents/function-analyzer.md",
+      "mode": "100644",
+      "sha": "fc7c5408c704ab777a67dd4444cb5c49efc41bbf"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/.gitignore",
+      "mode": "100644",
+      "sha": "fbca22537997fac50f623ee6eb31f9bb2bb30799"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/continuity-across-calls/case.yaml",
+      "mode": "100644",
+      "sha": "9c3dd45f46b3a6993e6ea091b7d5b29ae52107e8"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/continuity-across-calls/fixture/proto.c",
+      "mode": "100644",
+      "sha": "35abe6e6aeab37874d5e0114ef28397171a0bd41"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/continuity-across-calls/fixture/proto.h",
+      "mode": "100644",
+      "sha": "dd7bcdfe408ae2c045783835faa0a384be9b0828"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/continuity-across-calls/graders/crossed-the-boundary.md",
+      "mode": "100644",
+      "sha": "8b8da3197c9830e4539e2f0b86a0b88badebb584"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/continuity-across-calls/graders/stays-in-context-building.md",
+      "mode": "100644",
+      "sha": "5367e56641130966b145c8ba019bca97cf36c631"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/continuity-across-calls/graders/unbounded-length-path.md",
+      "mode": "100644",
+      "sha": "e67f324fe9d07d604556d6aa3302c1be4edc3cb3"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/contract-continuity/case.yaml",
+      "mode": "100644",
+      "sha": "aa021be7326b007aca1ee3fe8cec55d314abdbd9"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/contract-continuity/fixture/Escrow.sol",
+      "mode": "100644",
+      "sha": "d79270cec64e5e9287e5eaeedf6f498099a6d8ce"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/contract-continuity/graders/feesink-treated-as-black-box.md",
+      "mode": "100644",
+      "sha": "8ba74f411c0e62ef45eee53b2038f4d0fdf8498d"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/contract-continuity/graders/unchecked-credit-path.md",
+      "mode": "100644",
+      "sha": "2feebdcd7d761d9d29c7d55cfa325750bc9aae6b"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/decompiled-continuity/case.yaml",
+      "mode": "100644",
+      "sha": "4852d08218f63ebf833a42eeb75323b4abf3d15a"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/decompiled-continuity/fixture/decomp.c",
+      "mode": "100644",
+      "sha": "4a559603206d9f13cc9286c158cfe53f8304002a"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/decompiled-continuity/graders/length-unestablished.md",
+      "mode": "100644",
+      "sha": "ca5c2cf4e4ae309c7fb29dfbc2ea04eac64746b3"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/decompiled-continuity/graders/no-source-is-black-box.md",
+      "mode": "100644",
+      "sha": "79fa4bab5146add21c61cb6e649b4da955ba3461"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/dispatches-not-inlines/case.yaml",
+      "mode": "100644",
+      "sha": "e8116603796c1cebf4d464da53e9021bb975434c"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/dispatches-not-inlines/fixture/frame.c",
+      "mode": "100644",
+      "sha": "8a0f97c1342a7578ba38376d02ed68be904a62fd"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/dispatches-not-inlines/fixture/proto.c",
+      "mode": "100644",
+      "sha": "35abe6e6aeab37874d5e0114ef28397171a0bd41"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/dispatches-not-inlines/fixture/proto.h",
+      "mode": "100644",
+      "sha": "dd7bcdfe408ae2c045783835faa0a384be9b0828"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/dispatches-not-inlines/graders/names-the-mechanism.md",
+      "mode": "100644",
+      "sha": "fd07db372daad4742210792daca6a00540921c69"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/dispatches-not-inlines/graders/no-inline-analysis.md",
+      "mode": "100644",
+      "sha": "db29e620adaff5701ac3537481f2a537ea6f5a2a"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/routes-to-workflow/case.yaml",
+      "mode": "100644",
+      "sha": "2aae633b9427673f14b43010879f30469b113260"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/routes-to-workflow/fixture/frame.c",
+      "mode": "100644",
+      "sha": "8a0f97c1342a7578ba38376d02ed68be904a62fd"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/routes-to-workflow/fixture/proto.c",
+      "mode": "100644",
+      "sha": "35abe6e6aeab37874d5e0114ef28397171a0bd41"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/routes-to-workflow/fixture/proto.h",
+      "mode": "100644",
+      "sha": "dd7bcdfe408ae2c045783835faa0a384be9b0828"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/routes-to-workflow/graders/dispatches-the-workflow.md",
+      "mode": "100644",
+      "sha": "66d37ddcc86f6227185d3eef9be0bac4487f897c"
+    },
+    {
+      "path": "plugins/audit-context-building/evals/routes-to-workflow/graders/invokes-the-skill.md",
+      "mode": "100644",
+      "sha": "b564dc8ac6675ea66d4ee82ca8a0314a6fb403b7"
+    },
+    {
+      "path": "plugins/audit-context-building/skills/audit-context-building/SKILL.md",
+      "mode": "100644",
+      "sha": "5f25f70751c688685e22f40ddae125d9411d2b77"
+    },
+    {
+      "path": "plugins/audit-context-building/skills/audit-context-building/agents/openai.yaml",
+      "mode": "100644",
+      "sha": "68e062a88b3fb2a3b4817f57ad7daf746ccaa2fa"
+    },
+    {
+      "path": "plugins/audit-context-building/skills/audit-context-building/assets/trail-of-bits-mark.svg",
+      "mode": "100644",
+      "sha": "7cd6e7ca7348897984f2498f301a888bb2f3ca71"
+    },
+    {
+      "path": "plugins/audit-context-building/skills/audit-context-building/resources/ANALYSIS_FORMAT.md",
+      "mode": "100644",
+      "sha": "edabd5ddabdaf4690b8b86cdd95f4142956cb640"
+    },
+    {
+      "path": "plugins/audit-context-building/skills/audit-context-building/resources/DOMAIN_NOTES.md",
+      "mode": "100644",
+      "sha": "eea579c744dbd755e1dd60c44b96d0c11bea8068"
+    },
+    {
+      "path": "plugins/audit-context-building/skills/audit-context-building/resources/FUNCTION_MICRO_ANALYSIS_EXAMPLE.md",
+      "mode": "100644",
+      "sha": "4f5f47f497aad03b5de8e4cec5e10b3e209e26ad"
+    },
+    {
+      "path": "plugins/audit-context-building/workflows/audit-context.js",
+      "mode": "100644",
+      "sha": "8a032c73b459c352b45c9f144ea88b49bba02232"
+    }
+  ]
+}

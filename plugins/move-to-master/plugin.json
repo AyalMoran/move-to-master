@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "move-to-master",
+  "version": "0.4.0",
+  "description": "Coordinate hotfix forward-ports with pinned Trail of Bits skills and a persistent local ledger."
+}
